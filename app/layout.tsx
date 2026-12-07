@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/config";
+import MetaPixel from "@/components/MetaPixel";
 
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" });
 
@@ -26,7 +27,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={font.className}>{children}</body>
+      <body className={font.className}>
+        <MetaPixel />
+        {children}
+      </body>
     </html>
   );
 }

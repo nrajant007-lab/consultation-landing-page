@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackConsultationSuccess } from "@/lib/meta-pixel";
 
 export default function CTAForm() {
   const container = useRef<HTMLDivElement>(null);
@@ -9,6 +10,7 @@ export default function CTAForm() {
   useEffect(() => {
     let cancelled = false;
     let script: HTMLScriptElement | undefined;
+    let successObserver: MutationObserver | undefined;
     fetch("/flodesk-form.html")
       .then((response) => { if (!response.ok) throw new Error("Form unavailable"); return response.text(); })
       .then((html) => {
@@ -17,6 +19,12 @@ export default function CTAForm() {
         const root = doc.querySelector('[data-ff-el="root"]');
         if (!root) throw new Error("Form not found");
         container.current.replaceChildren(root);
+        successObserver = new MutationObserver(() => {
+          if (root.getAttribute("data-ff-stage") !== "success") return;
+          successObserver?.disconnect();
+          trackConsultationSuccess();
+        });
+        successObserver.observe(root, { attributes: true, attributeFilter: ["data-ff-stage"] });
         const w = window as unknown as { fd?: ((...args: unknown[]) => void) & { q?: unknown[][] }; FlodeskObject?: string };
         w.FlodeskObject = "fd";
         if (!w.fd) {
@@ -32,7 +40,10 @@ export default function CTAForm() {
         }
         w.fd("form:handle", { formId: "6b055761f69c430f0001c442", rootEl: ".ff-6b055761f69c430f0001c442" });
       }).catch(() => { if (!cancelled) setError(true); });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      successObserver?.disconnect();
+    };
   }, []);
 
   return (
