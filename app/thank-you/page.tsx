@@ -19,7 +19,7 @@ export default function ThankYou() {
           Let&apos;s discuss your 5-litre oxygen concentrator and the issues you&apos;ve noticed. Connect with me on WhatsApp to talk through your enquiry and arrange the next steps.
         </p>
         <p className="mx-auto mt-3 max-w-lg text-sm text-muted">
-          If you receive a confirmation email, click its confirmation button to receive follow-up emails.
+          Check your inbox for follow-up emails.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-primary sm:text-3xl">Watch this video</h2>
