@@ -18,6 +18,9 @@ export default function ThankYou() {
         <p className="mx-auto mt-5 max-w-lg text-lg text-ink">
           Let&apos;s discuss your 5-litre oxygen concentrator and the issues you&apos;ve noticed. Connect with me on WhatsApp to talk through your enquiry and arrange the next steps.
         </p>
+        <p className="mx-auto mt-3 max-w-lg text-sm text-muted">
+          If you receive a confirmation email, click its confirmation button to receive follow-up emails.
+        </p>
 
         <h2 className="mt-10 text-2xl font-bold text-primary sm:text-3xl">Watch this video</h2>
         <video className="mt-5 w-full rounded-3xl bg-black shadow-soft" controls playsInline preload="metadata">

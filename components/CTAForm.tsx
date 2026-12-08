@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { trackConsultationSuccess } from "@/lib/meta-pixel";
 
+const FLODESK_FORM_ID = "6b1833fa8a26da2bb949cdf2";
+
 export default function CTAForm() {
   const container = useRef<HTMLDivElement>(null);
   const [error, setError] = useState(false);
@@ -38,7 +40,7 @@ export default function CTAForm() {
           script.onerror = () => setError(true);
           document.head.appendChild(script);
         }
-        w.fd("form:handle", { formId: "6b055761f69c430f0001c442", rootEl: ".ff-6b055761f69c430f0001c442" });
+        w.fd("form:handle", { formId: FLODESK_FORM_ID, rootEl: `.ff-${FLODESK_FORM_ID}` });
       }).catch(() => { if (!cancelled) setError(true); });
     return () => {
       cancelled = true;
