@@ -13,6 +13,7 @@ export default function CTAForm() {
     let cancelled = false;
     let script: HTMLScriptElement | undefined;
     let successObserver: MutationObserver | undefined;
+    let verificationPrompt: HTMLElement | null = null;
     fetch("/flodesk-form.html")
       .then((response) => { if (!response.ok) throw new Error("Form unavailable"); return response.text(); })
       .then((html) => {
@@ -22,11 +23,24 @@ export default function CTAForm() {
         if (!root) throw new Error("Form not found");
         container.current.replaceChildren(root);
         successObserver = new MutationObserver(() => {
-          if (root.getAttribute("data-ff-stage") !== "success") return;
-          successObserver?.disconnect();
-          trackConsultationSuccess();
+          if (root.getAttribute("data-ff-stage") === "success") {
+            successObserver?.disconnect();
+            trackConsultationSuccess();
+            return;
+          }
+
+          const prompt = root.querySelector<HTMLElement>('[data-ff-el="captcha"]');
+          if (!prompt || verificationPrompt === prompt) return;
+          verificationPrompt = prompt;
+          prompt.scrollIntoView({ block: "center" });
+          prompt.querySelector<HTMLInputElement>('input[type="checkbox"]')?.focus({ preventScroll: true });
         });
-        successObserver.observe(root, { attributes: true, attributeFilter: ["data-ff-stage"] });
+        successObserver.observe(root, {
+          attributes: true,
+          attributeFilter: ["data-ff-stage"],
+          childList: true,
+          subtree: true,
+        });
         const w = window as unknown as { fd?: ((...args: unknown[]) => void) & { q?: unknown[][] }; FlodeskObject?: string };
         w.FlodeskObject = "fd";
         if (!w.fd) {
