@@ -27,6 +27,9 @@ export default function ThankYou() {
           <source src="/thank-you-video.mp4" type="video/mp4" />
           Your browser does not support video playback.
         </video>
+        <div className="mx-auto mt-6 aspect-[9/16] w-full max-w-sm overflow-hidden rounded-3xl bg-black shadow-soft">
+          <iframe src="https://www.youtube.com/embed/J2wQjBKJcuA" title="Oxygen concentrator video" className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen loading="lazy" />
+        </div>
 
         {wa ? (
           <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-[#25D366] px-8 py-4 text-base font-semibold text-white shadow-soft transition hover:bg-[#1ebe5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:w-auto">
