@@ -23,11 +23,7 @@ export default function ThankYou() {
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-primary sm:text-3xl">Watch this video</h2>
-        <video className="mt-5 w-full rounded-3xl bg-black shadow-soft" controls playsInline preload="metadata">
-          <source src="/thank-you-video.mp4" type="video/mp4" />
-          Your browser does not support video playback.
-        </video>
-        <div className="mx-auto mt-6 aspect-[9/16] w-full max-w-sm overflow-hidden rounded-3xl bg-black shadow-soft">
+        <div className="mx-auto mt-5 aspect-[9/16] w-full max-w-sm overflow-hidden rounded-3xl bg-black shadow-soft">
           <iframe src="https://www.youtube.com/embed/J2wQjBKJcuA" title="Oxygen concentrator video" className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen loading="lazy" />
         </div>
 
