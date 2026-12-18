@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { trackConsultationSuccess } from "@/lib/meta-pixel";
 
 const FLODESK_FORM_ID = "6b1a84636d5e18407c8c2cc3";
 
 export default function CTAForm() {
+  const router = useRouter();
   const container = useRef<HTMLDivElement>(null);
   const [error, setError] = useState(false);
 
@@ -26,6 +28,7 @@ export default function CTAForm() {
           if (root.getAttribute("data-ff-stage") === "success") {
             successObserver?.disconnect();
             trackConsultationSuccess();
+            router.replace("/thank-you");
             return;
           }
 
@@ -60,7 +63,7 @@ export default function CTAForm() {
       cancelled = true;
       successObserver?.disconnect();
     };
-  }, []);
+  }, [router]);
 
   return (
     <section id="form" className="px-5 py-14 sm:py-20">
