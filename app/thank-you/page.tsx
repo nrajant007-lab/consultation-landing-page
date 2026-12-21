@@ -21,6 +21,9 @@ export default function ThankYou() {
         <p className="mx-auto mt-3 max-w-lg text-sm text-muted">
           Check your inbox for follow-up emails.
         </p>
+        <a href="https://calendly.com/metsnepal-services/oxygen-concentrator-rental-enquiry" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-semibold text-white shadow-soft transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto">
+          Book a 15-minute call
+        </a>
 
         <h2 className="mt-10 text-2xl font-bold text-primary sm:text-3xl">Watch this video</h2>
         <div className="mx-auto mt-5 aspect-[9/16] w-full max-w-sm overflow-hidden rounded-3xl bg-black shadow-soft">
